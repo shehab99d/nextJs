@@ -1,0 +1,12 @@
+:root {
+  --color-primary: #4f46e5;   /* Indigo */
+  --color-secondary: #10b981; /* Green */
+  --color-accent: #f59e0b;    /* Amber */
+  --color-bg: #111827;         /* Dark background */
+  --color-text: #f9fafb;       /* Light text */
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}

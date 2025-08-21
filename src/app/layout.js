@@ -1,5 +1,7 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Navbar from "./Components/Navbar";
+import Footer from "./Components/Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -20,9 +22,18 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased flex flex-col min-h-screen`}
       >
-        {children}
+        {/* Navbar always on top */}
+        <Navbar />
+
+        {/* Main content grows to fill remaining space */}
+        <main className="flex-1 h-screen place-content-center">
+          {children}
+        </main>
+
+        {/* Footer always at bottom */}
+        <Footer />
       </body>
     </html>
   );
