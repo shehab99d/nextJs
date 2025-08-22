@@ -38,41 +38,78 @@
 
 
 
+// import NextAuth from "next-auth";
+// import CredentialsProvider from "next-auth/providers/credentials";
+// import dbConnect from "@/lib/dbConnect";
+// import User from "@/models/User";
+// import bcrypt from "bcryptjs";
+
+// export const authOptions = {
+//     providers: [
+//         CredentialsProvider({
+//             name: "Credentials",
+//             credentials: {
+//                 username: { label: "Username", type: "text" },
+//                 password: { label: "Password", type: "password" },
+//             },
+//             async authorize(credentials) {
+//                 await dbConnect();
+
+//                 // ইউজার DB থেকে খোঁজা
+//                 const user = await User.findOne({ username: credentials.username });
+
+//                 if (!user) {
+//                     throw new Error("User not found");
+//                 }
+
+//                 const isValid = await bcrypt.compare(credentials.password, user.password);
+//                 if (!isValid) {
+//                     throw new Error("Invalid credentials");
+//                 }
+
+//                 return { id: user._id, name: user.username };
+//             },
+//         }),
+//     ],
+//     session: {
+//         strategy: "jwt",
+//     },
+// };
+
+// const handler = NextAuth(authOptions);
+// export { handler as GET, handler as POST };
+
+
+
 import NextAuth from "next-auth";
-import CredentialsProvider from "next-auth/providers/credentials";
-import dbConnect from "@/lib/dbConnect";
-import User from "@/models/User";
-import bcrypt from "bcryptjs";
+import GoogleProvider from "next-auth/providers/google";
 
 export const authOptions = {
     providers: [
-        CredentialsProvider({
-            name: "Credentials",
-            credentials: {
-                username: { label: "Username", type: "text" },
-                password: { label: "Password", type: "password" },
-            },
-            async authorize(credentials) {
-                await dbConnect();
-
-                // ইউজার DB থেকে খোঁজা
-                const user = await User.findOne({ username: credentials.username });
-
-                if (!user) {
-                    throw new Error("User not found");
-                }
-
-                const isValid = await bcrypt.compare(credentials.password, user.password);
-                if (!isValid) {
-                    throw new Error("Invalid credentials");
-                }
-
-                return { id: user._id, name: user.username };
-            },
+        GoogleProvider({
+            clientId: process.env.GOOGLE_CLIENT_ID,
+            clientSecret: process.env.GOOGLE_CLIENT_SECRET,
         }),
     ],
     session: {
         strategy: "jwt",
+    },
+    callbacks: {
+        async jwt({ token, account, profile }) {
+            // প্রথম login এ user info save করতে চাওলে এখানে করতে পারো
+            if (account) {
+                token.id = profile.id;
+                token.email = profile.email;
+                token.name = profile.name;
+            }
+            return token;
+        },
+        async session({ session, token }) {
+            session.user.id = token.id;
+            session.user.email = token.email;
+            session.user.name = token.name;
+            return session;
+        },
     },
 };
 
