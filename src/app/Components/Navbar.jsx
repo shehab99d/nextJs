@@ -1,25 +1,28 @@
 "use client";
+
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { signIn, signOut, useSession } from "next-auth/react";
 
 const Navbar = () => {
   const [show, setShow] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [mounted, setMounted] = useState(false); // client-only render
+  const [mounted, setMounted] = useState(false);
+  const { data: session } = useSession(); // ✅ Auth session
 
   useEffect(() => {
-    setMounted(true); // only after client mount
+    setMounted(true);
   }, []);
 
   useEffect(() => {
-    if (!mounted) return; // skip server render
+    if (!mounted) return;
 
     const controlNavbar = () => {
       if (window.scrollY > lastScrollY) {
-        setShow(false); // scroll down → hide
+        setShow(false);
       } else {
-        setShow(true); // scroll up → show
+        setShow(true);
       }
       setLastScrollY(window.scrollY);
     };
@@ -33,11 +36,10 @@ const Navbar = () => {
   const links = [
     { name: "Home", href: "/" },
     { name: "Products", href: "/products" },
-    { name: "Login", href: "/login" },
     { name: "Add Product", href: "/dashboard/add-product" },
   ];
 
-  if (!mounted) return null; // don't render on server
+  if (!mounted) return null;
 
   return (
     <nav
@@ -47,15 +49,42 @@ const Navbar = () => {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16 items-center">
-          <h1 className="text-xl font-bold">NextApp</h1>
+          <h1 className="text-xl font-bold">O.Grocery</h1>
 
           {/* Desktop Links */}
-          <div className="hidden md:flex space-x-6">
+          <div className="hidden md:flex space-x-6 items-center">
             {links.map((link) => (
               <Link key={link.name} href={link.href}>
                 {link.name}
               </Link>
             ))}
+
+            {/* Auth Buttons */}
+            {session ? (
+              <>
+                <span>Hello, {session.user?.name || "User"}</span>
+                <button
+                  onClick={() => signOut()}
+                  className="bg-red-600 px-3 py-1 rounded hover:bg-red-700"
+                >
+                  Logout
+                </button>
+              </>
+            ) : (
+              <>
+                <button
+                  onClick={() => signIn()}
+                  className="bg-blue-600 px-3 py-1 rounded hover:bg-blue-700"
+                >
+                  Login
+                </button>
+                <Link href="/register">
+                  <button className="bg-green-600 px-3 py-1 rounded hover:bg-green-700">
+                    Register
+                  </button>
+                </Link>
+              </>
+            )}
           </div>
 
           {/* Mobile Menu Button */}
@@ -85,6 +114,39 @@ const Navbar = () => {
                 {link.name}
               </Link>
             ))}
+
+            {/* Auth Buttons Mobile */}
+            {session ? (
+              <>
+                <span>Hello, {session.user?.name || "User"}</span>
+                <button
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    signOut();
+                  }}
+                  className="bg-red-600 px-3 py-1 rounded hover:bg-red-700"
+                >
+                  Logout
+                </button>
+              </>
+            ) : (
+              <>
+                <button
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    signIn();
+                  }}
+                  className="bg-blue-600 px-3 py-1 rounded hover:bg-blue-700"
+                >
+                  Login
+                </button>
+                <Link href="/register" onClick={() => setMobileMenuOpen(false)}>
+                  <button className="bg-green-600 px-3 py-1 rounded hover:bg-green-700">
+                    Register
+                  </button>
+                </Link>
+              </>
+            )}
           </div>
         )}
       </div>

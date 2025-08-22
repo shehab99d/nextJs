@@ -1,9 +1,12 @@
+"use client"
 import React from 'react';
+import { signIn } from "next-auth/react"
+
 
 const page = () => {
     return (
         <div>
-            <h1>This is login page</h1>
+            <button onClick={() => signIn()}>Login</button>
         </div>
     );
 };

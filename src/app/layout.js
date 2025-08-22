@@ -2,6 +2,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "./Components/Navbar";
 import Footer from "./Components/Footer";
+import NextAuthProvider from "@/Provider/NextAuthProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,20 +22,22 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased flex flex-col min-h-screen`}
-      >
-        {/* Navbar always on top */}
-        <Navbar />
+      <NextAuthProvider>
+        <body
+          className={`${geistSans.variable} ${geistMono.variable} antialiased flex flex-col min-h-screen`}
+        >
+          {/* Navbar always on top */}
+          <Navbar />
 
-        {/* Main content grows to fill remaining space */}
-        <main className="flex-1 h-screen place-content-center">
-          {children}
-        </main>
+          {/* Main content grows to fill remaining space */}
+          <main className="flex lg:mt-28 mb-10 md:mt-20 mt-20">
+            {children}
+          </main>
 
-        {/* Footer always at bottom */}
-        <Footer />
-      </body>
+          {/* Footer always at bottom */}
+          <Footer />
+        </body>
+      </NextAuthProvider>
     </html>
   );
 }
