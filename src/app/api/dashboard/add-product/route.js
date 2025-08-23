@@ -21,19 +21,19 @@ export async function POST(req) {
 }
 
 // 🟢 GET => fetch all products
-export async function GET() {
-  try {
-    const client = await clientPromise;
-    const db = client.db("groceryDB");
+// export async function GET() {
+//   try {
+//     const client = await clientPromise;
+//     const db = client.db("groceryDB");
 
-    const products = await db.collection("products").find().toArray();
+//     const products = await db.collection("products").find().toArray();
 
-    return NextResponse.json(products, { status: 200 });
-  } catch (error) {
-    console.error(error);
-    return NextResponse.json(
-      { success: false, error: error.message },
-      { status: 500 }
-    );
-  }
-}
+//     return NextResponse.json(products, { status: 200 });
+//   } catch (error) {
+//     console.error(error);
+//     return NextResponse.json(
+//       { success: false, error: error.message },
+//       { status: 500 }
+//     );
+//   }
+// }

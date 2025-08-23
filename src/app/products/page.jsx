@@ -6,14 +6,14 @@ const ProductsPage = () => {
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
-    fetch("/products") // GET API call
+    fetch("/api/products") // GET API call
       .then((res) => res.json())
       .then((data) => setProducts(data))
       .catch((err) => console.error(err));
   }, []);
 
   return (
-    <div className="min-h-screen bg-[var(--color-bg)] text-[var(--color-text)] px-4 py-10">
+    <div className="min-h-screen mx-auto bg-[var(--color-bg)] text-[var(--color-text)] px-4 py-10">
       <h1 className="text-4xl font-bold text-center text-[var(--color-primary)] mb-10">
         Our Products
       </h1>
