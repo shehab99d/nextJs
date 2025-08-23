@@ -6,11 +6,15 @@ const ProductsPage = () => {
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
-    fetch("/api/products") // GET API call
-      .then((res) => res.json())
-      .then((data) => setProducts(data))
-      .catch((err) => console.error(err));
-  }, []);
+  fetch("/api/products")
+    .then(res => res.json())
+    .then(data => {
+      console.log(data); // Debugging
+      // যদি data.result থাকে:
+      setProducts(data.result || data);
+    })
+    .catch(err => console.error("Fetch error:", err));
+}, []);
 
   return (
     <div className="min-h-screen mx-auto bg-[var(--color-bg)] text-[var(--color-text)] px-4 py-10">
